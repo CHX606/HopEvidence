@@ -1,0 +1,17 @@
+{
+  "train": {
+    "n": 233176,
+    "all_steps_errors": 32,
+    "from_second_errors": 0
+  },
+  "dev": {
+    "n": 29146,
+    "all_steps_errors": 1,
+    "from_second_errors": 0
+  },
+  "test": {
+    "n": 29146,
+    "all_steps_errors": 1,
+    "from_second_errors": 0
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HopEvidence · 电影知识图谱问答</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <img src="/icon.svg" width="38" height="38" alt="">
+        HopEvidence
+      </div>
+      <span class="appname">电影知识图谱问答</span>
+      <span id="state">正在读取图谱</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="search">
+      <form id="question">
+        <label for="query">输入英文问题</label>
+        <span class="tip">请用 [ ] 标明人名或片名，保留原始拼写</span>
+        <div class="searchbar">
+          <input id="query" maxlength="400" required autocomplete="off" spellcheck="false">
+          <button class="primary" type="submit">查询路径<span>→</span></button>
+        </div>
+      </form>
+      <div class="examples" id="examples"><span>试试这些问题</span></div>
+    </section>
+    <div id="notice" role="alert" hidden></div>
+    <div id="workspace" hidden>
+      <section class="evidence" aria-labelledby="routes-title">
+        <div class="heading"><h1 id="routes-title">推理路径</h1><span id="count"></span></div>
+        <div id="paths"></div>
+      </section>
+      <aside id="decision" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <footer>
+      <span>数据来自 MetaQA 电影知识图谱与机器改写题。结果只反映图谱中记录的事实。</span>
+      <span>票数表示训练中该句式对路径的支持次数。</span>
+    </footer>
+  </main>
+</body>
+</html>

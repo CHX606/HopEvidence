@@ -1,0 +1,122 @@
+[
+  {
+    "file": "2-hop/ntm/qa_dev.txt",
+    "size": 2135095,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhaFJHY3JsazFtV2c&export=download&authuser=0&confirm=t&resourcekey=0-lzhOmw7y7DRa-vIVRQWA7Q",
+    "sha256": "d2588baae5cc2b9102a786c475e624b89b849e739c3118b54fa88dd3d6e98b74"
+  },
+  {
+    "file": "2-hop/ntm/qa_test.txt",
+    "size": 2101601,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2Avwhbi03NUFKUDlwSU0&export=download&authuser=0&confirm=t&resourcekey=0-uOGqKO6Fj4E-y2ZskBzpLQ",
+    "sha256": "2dc3dfd444e6ef97eda200c69b0b48a74b4baf00bfc9696c5cdded8aaa2dfe6a"
+  },
+  {
+    "file": "2-hop/ntm/qa_train.txt",
+    "size": 16852512,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2Avwhal9La2hwbl9RUUE&export=download&authuser=0&confirm=t&resourcekey=0-ksq_Rz_pUUApse6mmuEXVw",
+    "sha256": "0da96f088d9388763ccff85bd5cdfb1a5a640c12fa040d39d07c6c5ce6513031"
+  },
+  {
+    "file": "2-hop/qa_dev_qtype.txt",
+    "size": 379966,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhT05YRHAyRlVzNzA&export=download&authuser=0&confirm=t&resourcekey=0-FVMCVg3xOLSw_Tn-XkAIGg",
+    "sha256": "e3936971b096954cfa965f5b8747fe4fa5b3b762f9fe63796d33df0f291ddfdd"
+  },
+  {
+    "file": "2-hop/qa_test_qtype.txt",
+    "size": 379927,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhYjdZN3FDMjdtOU0&export=download&authuser=0&confirm=t&resourcekey=0-6L5rcC2QLAFmNy8dO2i-qw",
+    "sha256": "660b87183f3d21f3f64eaa5bcd12036124662e518a3958b5c47389a11e980210"
+  },
+  {
+    "file": "2-hop/qa_train_qtype.txt",
+    "size": 3037836,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhOEZkaFlRSnhUWEk&export=download&authuser=0&confirm=t&resourcekey=0-4jz4vv_-9O1pzO7t15D2hw",
+    "sha256": "f22308d7daa6c152530156aec8966a25e163263938a838e09d17861f643e2816"
+  },
+  {
+    "file": "2-hop/vanilla/qa_dev.txt",
+    "size": 2183998,
+    "url": "https://drive.usercontent.google.com/download?id=198vo68K9ebXCSQYdI02GnNo9JV8yfKb_&export=download&authuser=0&confirm=t",
+    "sha256": "a713ae6b4a7cdccfdda57ac99092f4114a1f8b0c4ba51b4466a15496a4ff6fbd"
+  },
+  {
+    "file": "2-hop/vanilla/qa_test.txt",
+    "size": 2150912,
+    "url": "https://drive.usercontent.google.com/download?id=1pFZJRANkIfKkOXHTvaDybSuPpRa3R8T3&export=download&authuser=0&confirm=t",
+    "sha256": "b1c4f1ad77f34a27e0e5a13c08b436c6f4c9a49dccd8d43639a569ee5cd906a1"
+  },
+  {
+    "file": "2-hop/vanilla/qa_train.txt",
+    "size": 17250659,
+    "url": "https://drive.usercontent.google.com/download?id=13FReSrWs0cu61X6p6xiRUgnYBZfTfz7r&export=download&authuser=0&confirm=t",
+    "sha256": "f141e24f4d04aac7b32a9c6820ca9806bb49cabb2ca213066b992ed4f1fafeae"
+  },
+  {
+    "file": "3-hop/ntm/qa_dev.txt",
+    "size": 3251916,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhTnh6b0ZPYmhTOUE&export=download&authuser=0&confirm=t&resourcekey=0-AV1eotxqwB9JX6Fw-WdkrQ",
+    "sha256": "ab6474f702b00ff47bbb3985527fc1601fbce0bcefc17b3f7b22e5edb87c4198"
+  },
+  {
+    "file": "3-hop/ntm/qa_test.txt",
+    "size": 3305158,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhdUtBNTZWNFAxS1U&export=download&authuser=0&confirm=t&resourcekey=0-wLrFbbrHJWD-bPvYeRV6mg",
+    "sha256": "49ab998402825ddb74f78dfa265e18219a2f9c84a3822f058d836d49ae21c29c"
+  },
+  {
+    "file": "3-hop/ntm/qa_train.txt",
+    "size": 26239992,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhYmhjd0k5WlRNcU0&export=download&authuser=0&confirm=t&resourcekey=0-cqLQHk8_oNke0tRQmQGRyg",
+    "sha256": "15fe3a025cb8a45ba68aa2d1eb27375d1f132fa4c94d4f32494b1a264b9ec42d"
+  },
+  {
+    "file": "3-hop/qa_dev_qtype.txt",
+    "size": 500330,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhdUdFUmpLZU1jT2s&export=download&authuser=0&confirm=t&resourcekey=0-ux3o8xuJq4dJ8wsyHaU6jA",
+    "sha256": "8734c5f528c81b39e459ded4ef4e99cf5e41e0d95c81ab90d3197ebcdd0bb687"
+  },
+  {
+    "file": "3-hop/qa_test_qtype.txt",
+    "size": 500798,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhQlFyalVsY1hIazA&export=download&authuser=0&confirm=t&resourcekey=0-rdqPb29x14ILNirriLTL-w",
+    "sha256": "08dce72050b7d1e6271772b5d0066e2b14a00d6c64062a7d24d1f580e94f0e93"
+  },
+  {
+    "file": "3-hop/qa_train_qtype.txt",
+    "size": 4004245,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2Avwhc0V3aGxqdGtoV2s&export=download&authuser=0&confirm=t&resourcekey=0-KU5Mg8MS7JUBCAnS3pR_5A",
+    "sha256": "47c2a264e8f5380923a5ddec8539a44f01781636e2e2e8e039207197f62478fe"
+  },
+  {
+    "file": "3-hop/vanilla/qa_dev.txt",
+    "size": 3274801,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhUmtGNlNIRUtqUzQ&export=download&authuser=0&confirm=t&resourcekey=0-zbqsm1nB1t-WK-_poO_rDA",
+    "sha256": "c638b99f97db93112f7a9ceec47675066cc9efc93b7ecd43e22c54ab531741d9"
+  },
+  {
+    "file": "3-hop/vanilla/qa_test.txt",
+    "size": 3328337,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhMWwyUVh1X0tJSGc&export=download&authuser=0&confirm=t&resourcekey=0-SFbJg0j0NaoYpxZhf3HLkQ",
+    "sha256": "f4c2a801f864e80e809655a20b4b8c9904f4a2885a7f23850b2fabd8d38a6540"
+  },
+  {
+    "file": "3-hop/vanilla/qa_train.txt",
+    "size": 26427148,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhUVczS0JlMFR2bGc&export=download&authuser=0&confirm=t&resourcekey=0-FN_mqjActOcUICShs1_pyQ",
+    "sha256": "5760a90c36e242b5be1304dd80a46c4c3a84f3d35ffb083276096248af144f62"
+  },
+  {
+    "file": "LICENSE.txt",
+    "size": 19648,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhWE5CazhxVWdiTDA&export=download&authuser=0&confirm=t&resourcekey=0-Xd_AE7MnIVAB2k7Xw1-f1Q",
+    "sha256": "0a9bd39b8e5d858cb705e54078223fca204ef417fd7bc903419dddf9b6b2c2ed"
+  },
+  {
+    "file": "kb.txt",
+    "size": 5220771,
+    "url": "https://drive.usercontent.google.com/download?id=0B-36Uca2AvwhMUFHeUpTRWp5eUU&export=download&authuser=0&confirm=t&resourcekey=0-rcKwcmfpRl7uH17ZXU_M5g",
+    "sha256": "9b4d3b3066266075ad1577b4beed68e6e112e76e1a29ed2cb00a2896d2b792af"
+  }
+]
