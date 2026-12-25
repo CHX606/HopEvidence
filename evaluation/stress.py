@@ -14,6 +14,7 @@ from hop.graph import Edge, Graph
 from hop.learn import Pool, Rules, group, learn
 
 from .audit import probe
+from .classifier import predict
 from .metrics import Outcome, Score, score, summary
 
 
@@ -88,14 +89,18 @@ def nearest(rules: Rules, queries: list[Row]) -> Rules:
     return {q: rules[known[i]] for q, i in zip(missing, indices, strict=True)}
 
 
+def assignments(pool: Pool) -> list[tuple[Row, int, int]]:
+    return [(r, fold(r.plain), fold(r.rewritten)) for rr in pool.values() for r in rr]
+
+
 def holdout(pool: Pool, graph: Graph, rows: list[Row]) -> dict[str, object]:
-    """每折同时移除原句或改写命中该折的训练对，整组外推到最近改写。"""
+    """每折同时移除原句或改写命中该折的训练对，对比近邻与分类器。"""
     details: list[Score] = []
     outcomes: list[Outcome] = []
+    top_results: list[Outcome] = []
+    positive_results: list[Outcome] = []
     strict = 0
-    in_train = [
-        (r, fold(r.plain), fold(r.rewritten)) for rr in pool.values() for r in rr
-    ]
+    in_train = assignments(pool)
     for idx in range(5):
         training = group(r for r, a, b in in_train if a != idx and b != idx)
         model = learn(training, graph)
@@ -103,6 +108,9 @@ def holdout(pool: Pool, graph: Graph, rows: list[Row]) -> dict[str, object]:
         if set(model.plain).intersection({q.rewritten for q in queries}):
             raise ValueError("原句泄露")
         transferred = nearest(model.rewritten, queries)
+        top, positive = predict(model.rewritten, sorted({r.rewritten for r in queries}))
+        top_results.extend(probe(graph, top, queries))
+        positive_results.extend(probe(graph, positive, queries))
         strict += sum(r.distinct == 1 for r in probe(graph, model.rewritten, queries))
         values = probe(graph, transferred, queries)
         details.append(
@@ -117,7 +125,13 @@ def holdout(pool: Pool, graph: Graph, rows: list[Row]) -> dict[str, object]:
         outcomes.extend(values)
     if len(outcomes) != len(rows):
         raise ValueError("折外结果不完整")
-    return {"folds": details, "fallback": summary(outcomes), "strict_accepted": strict}
+    return {
+        "folds": details,
+        "fallback": summary(outcomes),
+        "strict_accepted": strict,
+        "svm_top": summary(top_results),
+        "svm_positive": summary(positive_results),
+    }
 
 
 def no_alignment(pool: Pool, graph: Graph, rows: list[Row]) -> Score:

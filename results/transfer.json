@@ -156,6 +156,44 @@
       "coverage": 0.7557126192273382,
       "risk": 0.09239081085989287
     },
-    "strict_accepted": 0
+    "strict_accepted": 0,
+    "svm_top": {
+      "n": 29146,
+      "text": 22776,
+      "first": 22776,
+      "full": 22776,
+      "mean_f1": 0.7915331290202072,
+      "multi": 0,
+      "miss": 0,
+      "empty": 5002,
+      "one_path": 24144,
+      "one_path_wrong": 1368,
+      "converge": 0,
+      "conflict": 0,
+      "conflict_wrong": 0,
+      "accepted": 24144,
+      "wrong": 1368,
+      "coverage": 0.8283812530021272,
+      "risk": 0.05666003976143141
+    },
+    "svm_positive": {
+      "n": 29146,
+      "text": 22371,
+      "first": 24476,
+      "full": 24582,
+      "mean_f1": 0.8536593437502058,
+      "multi": 11706,
+      "miss": 1394,
+      "empty": 1748,
+      "one_path": 22244,
+      "one_path_wrong": 533,
+      "converge": 840,
+      "conflict": 2920,
+      "conflict_wrong": 889,
+      "accepted": 23084,
+      "wrong": 533,
+      "coverage": 0.7920126260893433,
+      "risk": 0.02308958586033616
+    }
   }
 }
