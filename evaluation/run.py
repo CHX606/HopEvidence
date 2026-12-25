@@ -4,6 +4,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict
@@ -33,7 +34,9 @@ def write_json(name: str, obj: object) -> None:
 def write_csv(path: Path, data: Iterable[Mapping[str, object]]) -> None:
     rows = list(data)
     with path.open("w", encoding="utf8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(
+            stream, fieldnames=list(rows[0]), lineterminator=os.linesep
+        )
         writer.writeheader()
         writer.writerows(rows)
 

@@ -2,6 +2,7 @@
 
 import hashlib
 import random
+from bisect import bisect_left
 from collections import Counter
 
 import numpy as np
@@ -14,6 +15,19 @@ from hop.learn import Pool, Rules, group, learn
 
 from .audit import probe
 from .metrics import Outcome, Score, score, summary
+
+
+def counts_by_size(rows: list[Row], outcomes: list[Outcome]) -> dict[str, int]:
+    """按完整参考集合的元素数分组。只在预测完成后做这项事后诊断。"""
+    groups: Counter[str] = Counter()
+    for row, outcome in zip(rows, outcomes, strict=True):
+        size = len(row.answers)
+        bucket = bisect_left((1, 5, 10, 20), size)
+        name = ("1", "2to5", "6to10", "11to20", "over20")[bucket]
+        groups[f"n_{name}"] += 1
+        groups[f"accepted_{name}"] += int(outcome.distinct == 1)
+        groups[f"wrong_{name}"] += int(outcome.distinct == 1 and not outcome.full)
+    return dict(sorted(groups.items()))
 
 
 def damage(
@@ -40,6 +54,7 @@ def damage(
         "with_extras": errors - missing,
         "was_conflict": resolved,
         "was_conflict_wrong": resolved_bad,
+        **counts_by_size(rows, changed),
     }
 
 
@@ -77,6 +92,7 @@ def holdout(pool: Pool, graph: Graph, rows: list[Row]) -> dict[str, object]:
     """每折同时移除原句或改写命中该折的训练对，整组外推到最近改写。"""
     details: list[Score] = []
     outcomes: list[Outcome] = []
+    strict = 0
     in_train = [
         (r, fold(r.plain), fold(r.rewritten)) for rr in pool.values() for r in rr
     ]
@@ -87,6 +103,7 @@ def holdout(pool: Pool, graph: Graph, rows: list[Row]) -> dict[str, object]:
         if set(model.plain).intersection({q.rewritten for q in queries}):
             raise ValueError("原句泄露")
         transferred = nearest(model.rewritten, queries)
+        strict += sum(r.distinct == 1 for r in probe(graph, model.rewritten, queries))
         values = probe(graph, transferred, queries)
         details.append(
             {
@@ -100,7 +117,7 @@ def holdout(pool: Pool, graph: Graph, rows: list[Row]) -> dict[str, object]:
         outcomes.extend(values)
     if len(outcomes) != len(rows):
         raise ValueError("折外结果不完整")
-    return {"folds": details, "fallback": summary(outcomes), "strict_accepted": 0}
+    return {"folds": details, "fallback": summary(outcomes), "strict_accepted": strict}
 
 
 def no_alignment(pool: Pool, graph: Graph, rows: list[Row]) -> Score:

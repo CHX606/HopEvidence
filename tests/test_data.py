@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 import unittest
@@ -35,6 +36,21 @@ class Reproduction(unittest.TestCase):
         for entry in json.loads((HOME / "metaqa.json").read_text(encoding="utf8")):
             payload = (DATA / entry["file"]).read_bytes()
             self.assertTrue(check(payload, entry["size"], entry["sha256"]))
+
+    def test_omission_strata_cover_every_record(self) -> None:
+        with (HOME / "results/missing.csv").open(encoding="utf8") as stream:
+            runs = list(csv.DictReader(stream))
+        self.assertEqual(len(runs), 30)
+        for row in runs:
+            for metric in ("n", "accepted", "wrong"):
+                values = [
+                    int(row[f"{metric}_{size}"])
+                    for size in ("1", "2to5", "6to10", "11to20", "over20")
+                ]
+                self.assertEqual(sum(values), int(row[metric]))
+            self.assertEqual(
+                int(row["wrong"]), int(row["with_extras"]) + int(row["only_omissions"])
+            )
 
     def test_selection_and_route_identity(self) -> None:
         self.assertEqual(self.model.labeled, 443)

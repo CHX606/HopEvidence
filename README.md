@@ -31,7 +31,7 @@ python -m evaluation.run
 | --- | --- |
 | [main.json](results/main.json) | 原句、改写、两跳、三跳、多解释子集及配对区间。`text`、`first`、`full` 是强制输出时完全答对的题数。`accepted` 和 `wrong` 只统计系统直接作答的题。 |
 | [selection.csv](results/selection.csv) | 4 种选样策略，10 个随机种子。`unique_correct` 要求模板只有一条路径且与标注一致。 |
-| [missing.csv](results/missing.csv) | 每个种子对去重事实做一次置乱，按 1%、5%、10% 向下取整删除相应前缀。`only_omissions` 为预测是金标准真子集的直接回答数。 |
+| [missing.csv](results/missing.csv) | 每个种子对去重事实做一次置乱，按 1%、5%、10% 向下取整删除相应前缀。`only_omissions` 为预测是金标准真子集的直接回答数。`n_`、`accepted_`、`wrong_` 后缀按原始参考答案数分为 1、2–5、6–10、11–20 和 21 以上五组。 |
 | [transfer.json](results/transfer.json) | 不用配对的字符近邻和五折句式隔离对照。严格模式对全部未见句式拒答。 |
 | [homonyms.json](results/homonyms.json) | 给定参考关系路径，比较每步排除起点和从第二步才排除起点的差异。 |
 
